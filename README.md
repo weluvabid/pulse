@@ -2,6 +2,8 @@
 
 A small, framework-independent reactive runtime for JavaScript and TypeScript.
 
+[Try the StackBlitz playground](https://stackblitz.com/edit/pulse?file=index.js) to explore Pulse's reactive primitives and runtime behaviour.
+
 Pulse provides four primitives:
 
 - `signal` for mutable reactive state.

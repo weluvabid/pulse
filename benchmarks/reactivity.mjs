@@ -16,7 +16,7 @@ function measure(name, run) {
 }
 
 console.log(`Pulse benchmark (${iterations.toLocaleString()} iterations)`);
-console.log('Warm-up is included; run on an otherwise idle machine.\n');
+console.log('Each case runs a warm-up before measurement. Run on an otherwise idle machine.\n');
 
 measure('untracked signal reads', (count) => {
   const value = signal(1);
