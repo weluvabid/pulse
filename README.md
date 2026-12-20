@@ -11,7 +11,7 @@ Pulse provides four primitives:
 - `effect` for tracked side effects with explicit disposal.
 - `batch` for grouping writes and flushing effects at the outermost boundary.
 
-The runtime uses a hybrid push-pull model. Writes invalidate dependents, computed values refresh on demand, and effects run through a synchronous scheduler. Optional instrumentation exposes runtime events without exposing application values or affecting runtime behavior.
+The runtime uses a hybrid push-pull model. Writes invalidate dependents, computed values refresh on demand, and effects run through a synchronous scheduler. Optional instrumentation exposes runtime events.
 
 ## Usage
 
@@ -51,7 +51,7 @@ const unsubscribe = onReactiveEvent((event) => {
 unsubscribe();
 ```
 
-Events contain runtime IDs and state transitions, not application values. Listener exceptions are isolated from the reactive runtime.
+Events contain runtime IDs and state transitions. Listener exceptions are isolated from the reactive runtime.
 
 ## Development
 

@@ -18,8 +18,8 @@ Recursive evaluation throws `ComputedCycleError`.
 
 Effects execute immediately on creation and subscribe to the dependencies read during execution. Before a re-run, Pulse disposes child effects and runs registered cleanups in reverse registration order. Disposers are idempotent and remove the effect from its dependencies.
 
-The scheduler deduplicates queued effects with a `Set` and flushes synchronously. `batch` delays the flush until the outermost batch completes. A bounded execution count prevents an unbounded synchronous effect cycle; failures are collected while remaining queued jobs are given a chance to run.
+The scheduler deduplicates queued effects with a `Set` and flushes synchronously. `batch` delays the flush until the outermost batch completes. Execution is bounded to stop runaway synchronous effect cycles; failures are collected without blocking remaining queued jobs.
 
 ## Instrumentation
 
-`onReactiveEvent` observes signal writes, computed evaluations and errors, effect runs and errors, and batch boundaries. Events contain runtime IDs and state transitions only. Instrumentation listener failures are intentionally isolated and do not change runtime behavior.
+`onReactiveEvent` observes signal writes, computed evaluations and errors, effect runs and errors, and batch boundaries. Events contain runtime IDs and state transitions only.
