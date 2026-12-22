@@ -51,7 +51,7 @@ const unsubscribe = onReactiveEvent((event) => {
 unsubscribe();
 ```
 
-Events contain runtime IDs and state transitions. Listener exceptions are isolated from the reactive runtime.
+Events contain runtime IDs and state transitions.
 
 ## Development
 
@@ -75,4 +75,4 @@ npm run build
 npm run benchmark
 ```
 
-`npm run check` runs linting, formatting checks, type checking, tests, and a production build. CI runs the checks on Node.js 22, 24, and 26. CodeQL analyzes the JavaScript and TypeScript code separately.
+`npm run check` runs linting, formatting checks, type checking, tests, and a production build. CI runs the checks on Node.js 22, 24, and 26.
